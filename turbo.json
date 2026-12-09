@@ -33,16 +33,6 @@
       "persistent": true,
       "passThroughEnv": ["PORT"]
     },
-    "spec:shots": {
-      "cache": false,
-      "passThroughEnv": [
-        "SPEC",
-        "SPEC_CHANGED",
-        "SPEC_SHOTS_PORT",
-        "SPEC_SHOTS_BASE_URL",
-        "PLAYWRIGHT_*"
-      ]
-    },
     "transit": {
       "dependsOn": ["^transit"]
     }

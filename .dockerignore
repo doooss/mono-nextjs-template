@@ -5,12 +5,9 @@ apps/*/dist
 packages/*/dist
 apps/*/coverage
 packages/*/coverage
-apps/*/test-results
-apps/*/playwright-report
 .git
 .github
 .claude
-agent-work
 docs
 **/.env*
 !**/.env.example

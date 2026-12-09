@@ -42,8 +42,7 @@ const gzipBytes = (chunk) => {
 };
 
 const rows = JSON.parse(readFileSync(statsPath, 'utf8'))
-  // /spec/* = 사양 미리보기 (spec:shots 빌드 전용) — 사용자 라우트가 아니다
-  .filter((r) => (only ? r.route === only : !r.route.startsWith('/spec/')))
+  .filter((r) => !only || r.route === only)
   .map((r) => ({
     route: r.route,
     gzipBytes: r.firstLoadChunkPaths.reduce((n, c) => n + gzipBytes(c), 0),
