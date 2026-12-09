@@ -18,10 +18,6 @@ next-env.d.ts
 # testing
 apps/*/coverage/
 packages/*/coverage/
-apps/*/test-results/
-apps/*/playwright-report/
-apps/*/blob-report/
-apps/*/playwright/.cache/
 
 # env files (commit only *.example)
 .env*

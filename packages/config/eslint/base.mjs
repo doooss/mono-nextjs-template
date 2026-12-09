@@ -30,8 +30,6 @@ export const ignores = {
     'out/**',
     'build/**',
     'coverage/**',
-    'test-results/**',
-    'playwright-report/**',
     '**/next-env.d.ts',
   ],
 };

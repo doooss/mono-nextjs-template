@@ -9,8 +9,6 @@ const config = {
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
-  // e2e/ = Playwright (spec:shots), not Jest.
-  testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/e2e/'],
   // .next/standalone contains a copy of package.json → haste name collision.
   modulePathIgnorePatterns: ['<rootDir>/.next/'],
 };

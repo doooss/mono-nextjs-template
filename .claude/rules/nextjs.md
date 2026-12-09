@@ -4,14 +4,14 @@
 
 ## Stack
 
-| 영역      | 선택                                                                                                      |
-| --------- | --------------------------------------------------------------------------------------------------------- |
-| Runtime   | Node 24 (engines ≥22) + pnpm 11 + Turborepo                                                               |
-| Framework | Next.js 16 App Router + React 19                                                                          |
-| Style     | Tailwind CSS 4 (`@source` 로 workspace UI 패키지 스캔) + Pretendard                                       |
-| Language  | TypeScript 6 (`check-types` = `next typegen && tsc --noEmit`). TS 7 은 typescript-eslint 미지원           |
-| Lint      | ESLint 9 flat (`@repo/eslint-config/next`). 10 은 eslint-config-next 의 import · jsx-a11y 플러그인 미지원 |
-| Test      | Jest 30 (next/jest + jsdom + Testing Library) · Playwright (사양 스크린샷)                                |
+| 영역      | 선택                                                                                                                        |
+| --------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Runtime   | Node 24 (engines ≥22) + pnpm 12 + Turborepo                                                                                 |
+| Framework | Next.js 16 App Router + React 19                                                                                            |
+| Style     | Tailwind CSS 4 (`@source` 로 workspace UI 패키지 스캔) + Pretendard                                                         |
+| Language  | TypeScript 6 (`check-types` = `next typegen && tsc --noEmit`). TS 7 은 typescript-eslint 미지원                             |
+| Lint      | ESLint 9 flat (`@repo/eslint-config/next`). 10 은 eslint-config-next 의 react · import · jsx-a11y 플러그인 미지원 (peer ≤9) |
+| Test      | Jest 30 (next/jest + jsdom + Testing Library)                                                                               |
 
 ## 구조 · 계층
 
@@ -30,12 +30,12 @@ packages/ui/src/
 ## 규칙
 
 - Server Component 기본. 상태 · 이벤트 · 브라우저 API 가 필요할 때만 `'use client'` (가능한 한 말단에).
-- 데이터 의존 화면은 loading · empty · error 를 처리하고 현재 사양 `## 상태` 와 맞춘다.
+- 데이터 의존 화면은 loading · empty · error 를 처리한다.
 - 인터랙티브 요소는 native element (`button`, `a`) + label 연결.
 - 브라우저 노출 env 는 `NEXT_PUBLIC_*` 만. 비밀값을 클라이언트 번들에 넣지 않는다. 새 env 는 `turbo.json` `globalEnv` 에도 (strict env mode).
 - 새 workspace UI 패키지 = `apps/web` 의존(`workspace:*`) + `next.config.ts` `transpilePackages` + `globals.css` `@source`.
 - `output: 'standalone'` 은 `BUILD_STANDALONE=true` 일 때만 (Docker 빌드가 설정).
-- 새 페이지 = `docs/specs/pages/<slug>.md` + 스크린샷. 새 공유 컴포넌트 = `docs/specs/components/<name>.md` + 미리보기 `app/spec/components/<name>/page.tsx` + 스크린샷 ([current-spec.md](current-spec.md)). 수정했으면 `pnpm spec:shots:changed`.
+- 화면 변경은 `pnpm dev:web` 실제 앱에서 상태별로 확인하고 PR 에 스크린샷 / 녹화를 첨부한다 ([pstack.md](pstack.md)).
 
 ## 클라이언트 JS
 
@@ -43,7 +43,7 @@ packages/ui/src/
 
 | 확인                      | 명령                                                                                                                                 |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 경로별 초기 로드 (gzip)   | `pnpm build && pnpm client-js` (`--route /x` · `--json`) — page 사양 `## 클라이언트 JS` 에 기록                                      |
+| 경로별 초기 로드 (gzip)   | `pnpm build && pnpm client-js` (`--route /x` · `--json`) — 크기가 바뀌면 전후 값을 PR 에                                             |
 | 어떤 모듈이 크기를 만드나 | `pnpm analyze` (Turbopack 분석 UI, :4000)                                                                                            |
 | 변경 전후 비교            | `pnpm analyze:snapshot before` → 수정 → `pnpm analyze:snapshot after` → `pnpm analyze` 에서 compare                                  |
 | 에이전트가 찾아 줄이기    | [`/next-bundle-optimizer`](../skills/next-bundle-optimizer/SKILL.md) (보고) · `/next-bundle-optimizer fix` (수정 → 전후 스냅샷 비교) |
